@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <link rel="icon" href="data:," />
+    <title>微缩世界 · McDonald's 微缩门店</title>
+  </head>
+  <body>
+    <div id="app">
+      <div id="stage"></div>
+
+      <header class="hud hud-top">
+        <div class="brand">
+          <span class="brand-dot"></span>
+          <span class="brand-name">微缩世界</span>
+          <span class="brand-sep"></span>
+          <span class="brand-sub">McDonald's 街角门店</span>
+        </div>
+      </header>
+
+      <div class="hud hud-actions">
+        <button id="btn-console" class="pill" type="button" title="打开物体管理台" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M4 7.5l8 4.5 8-4.5"/><path d="M12 12v9"/></svg>
+          <span>物体管理台</span>
+        </button>
+        <button id="btn-door" class="pill" type="button" title="打开正门" aria-pressed="false">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21h14"/><path d="M7 21V4a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v17"/><path d="M14.5 12h.01"/></svg>
+          <span>打开正门</span>
+        </button>
+        <button id="btn-rotate" class="pill is-on" type="button" title="自动旋转">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+          <span>自动旋转</span>
+        </button>
+        <button id="btn-reset" class="pill" type="button" title="复位视角">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>
+          <span>复位视角</span>
+        </button>
+      </div>
+
+      <footer class="hud hud-hint">
+        <span>拖拽旋转</span><i></i><span>滚轮缩放</span><i></i><span>右键平移</span>
+      </footer>
+
+      <!-- 物体管理台：直接引用主场景中的同一批物体对象 -->
+      <aside id="console-panel" class="console" aria-hidden="true" aria-label="物体管理台">
+        <header class="console-head">
+          <div class="console-heading">
+            <div class="console-eyebrow">OBJECT CONSOLE</div>
+            <h1 class="console-title">物体管理台</h1>
+          </div>
+          <button id="console-close" class="console-close" type="button" title="退出管理台" aria-label="退出管理台">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </header>
+        <p class="console-lead">点选任意物体，只保留它并切换到纯净背景；拖拽旋转、滚轮缩放细看。与主场景共用同一批对象与资源。</p>
+        <div class="console-search">
+          <input id="console-search" type="search" placeholder="搜索物体 / 类别 / id" autocomplete="off" spellcheck="false" />
+          <span id="console-count">共 0 件</span>
+        </div>
+        <nav id="console-list" class="console-list" aria-label="主场景物体列表"></nav>
+
+        <!-- 隔离查看时显示当前物体的信息：与列表同列，不遮挡模型 -->
+        <section id="inspect-card" class="inspect-card" aria-hidden="true" aria-live="polite">
+          <div class="inspect-top">
+            <span id="inspect-cat" class="inspect-cat"></span>
+            <span class="inspect-badge">隔离查看</span>
+          </div>
+          <h2 id="inspect-name" class="inspect-name"></h2>
+          <p id="inspect-desc" class="inspect-desc"></p>
+          <dl class="inspect-stats">
+            <div><dt>三角面</dt><dd id="inspect-tris">—</dd></div>
+            <div><dt>网格</dt><dd id="inspect-meshes">—</dd></div>
+            <div class="is-wide"><dt>包围尺寸 (宽 × 高 × 深)</dt><dd id="inspect-size">—</dd></div>
+          </dl>
+          <div class="inspect-actions">
+            <button id="inspect-prev" class="mini-btn" type="button">← 上一件</button>
+            <button id="inspect-next" class="mini-btn" type="button">下一件 →</button>
+            <button id="inspect-back" class="mini-btn is-ghost" type="button">返回全景</button>
+          </div>
+        </section>
+
+        <footer class="console-foot">Esc 返回 / 退出 · ← → 切换物体</footer>
+      </aside>
+
+      <div id="loader">
+        <div class="loader-ring"></div>
+        <div class="loader-text">正在搭建微缩场景…</div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,9 @@
+node_modules/
+dist/
+shots/
+README.md
+scripts/
+.workbuddy/
+*.miora
+.DS_Store
+*.log
